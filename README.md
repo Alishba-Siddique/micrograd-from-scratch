@@ -1,6 +1,6 @@
 # micrograd
 
-A scalar automatic-differentiation engine and a neural network library built entirely on top of it — no PyTorch, no TensorFlow, no autograd package. NumPy is used only to generate the training dataset and produce plots.
+A scalar automatic-differentiation engine and a neural network library built entirely on top of it, **no PyTorch, no TensorFlow, no autograd package.** NumPy is used only to generate the training dataset and produce plots.
 
 The point is to implement the calculus that every ML framework hides. If you can write backprop from scratch, you understand what it is doing.
 
@@ -8,17 +8,17 @@ The point is to implement the calculus that every ML framework hides. If you can
 
 ## What is backpropagation?
 
-A neural network is just a long chain of arithmetic operations applied to numbers. Given inputs and weights, you compute a loss — a single number that measures how wrong the network's predictions are. The goal of training is to find the weights that minimise that loss.
+A neural network is just a long chain of arithmetic operations applied to numbers. Given inputs and weights, you compute a loss, a single number that measures how wrong the network's predictions are. The goal of training is to find the weights that minimise that loss.
 
-To minimise a function you need its gradient: how much does the loss change if you nudge each weight by a small amount? That's backpropagation — an efficient algorithm for computing all those gradients at once.
+To minimise a function you need its gradient: how much does the loss change if you nudge each weight by a small amount? That's backpropagation, an efficient algorithm for computing all those gradients at once.
 
 **The key insight** is the chain rule from calculus. If $L$ depends on $z$ and $z$ depends on $x$, then:
 
 $$\frac{\partial L}{\partial x} = \frac{\partial L}{\partial z} \cdot \frac{\partial z}{\partial x}$$
 
-Backprop applies this rule repeatedly, working backwards from the loss through every operation in the network. At each step it multiplies the gradient flowing in from above by the local derivative of that operation. The result is the gradient of the loss with respect to every single weight — in one backward pass, regardless of how many weights there are.
+Backprop applies this rule repeatedly, working backwards from the loss through every operation in the network. At each step it multiplies the gradient flowing in from above by the local derivative of that operation. The result is the gradient of the loss with respect to every single weight, in one backward pass, regardless of how many weights there are.
 
-A naïve alternative would compute each gradient separately by perturbing one weight at a time and re-running the forward pass. That costs O(n) forward passes for n weights. Backprop costs one forward pass plus one backward pass — the same asymptotic work, spread over the graph rather than repeated n times.
+A naïve alternative would compute each gradient separately by perturbing one weight at a time and re-running the forward pass. That costs O(n) forward passes for n weights. Backprop costs one forward pass plus one backward pass, the same asymptotic work, spread over the graph rather than repeated n times.
 
 ---
 
@@ -154,4 +154,4 @@ See [gradient_derivations.md](gradient_derivations.md) for the hand-derived grad
 
 ## What this is not
 
-This engine operates on scalars, not tensors. Real frameworks (PyTorch, JAX) vectorise over batches using matrix operations for efficiency. The principles are identical — the same chain rule, the same topological backward pass — but applied to Jacobians rather than scalars. Once you understand the scalar case, the tensor case is a straightforward generalisation.
+This engine operates on scalars, not tensors. Real frameworks (PyTorch, JAX) vectorise over batches using matrix operations for efficiency. The principles are identical, the same chain rule, the same topological backward pass, but applied to Jacobians rather than scalars. Once you understand the scalar case, the tensor case is a straightforward generalisation.
